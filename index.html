@@ -10,6 +10,12 @@
 </head>
 <body>
     <h1>Panel de Inventario</h1>
+    <form id="form-producto">
+        <input type="text" id="input-nombre" placeholder="Nombre del producto" required>
+        <input type="number" id="input-precio" placeholder="Precio ($)" required>
+        <input type="number" id="input-stock" placeholder="Stock inicial" required>
+        <button type="submit">Agregar Productos</button>
+    </form>
     <button id="btn-poco-stock">Ver poco stock (menos de 6)</button>
     <button id="btn-todos">Ver todos</button>
     <ul id="lista"></ul>

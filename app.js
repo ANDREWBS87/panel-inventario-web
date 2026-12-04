@@ -8,20 +8,28 @@ const listaHTML = document.querySelector("#lista");
 const btnPocoStock = document.querySelector("#btn-poco-stock");
 const btnTodos = document.querySelector("#btn-todos");
 
-// 2. Creamos una función reutilizable para dibujar cualquier lista que le pasemos
-function mostrarProductos(arregloADibujar){
-    listaHTML.innerHTML = "";
 
-    arregloADibujar.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = `${item.nombre} - precio: $${item.precio} - stock: ${item.stock}`;
-        li.classList.add("tarjeta-producto");
-        listaHTML.appendChild(li);
-
-    });
-}
 
 // 3. Mostramos todos apenas abre la página
+function mostrarProductos(arregloADibujar) {
+    listaHTML.innerHTML = "";
+
+    arregloADibujar.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.classList.add("tarjeta-producto");
+
+        li.innerHTML = `
+      <span><strong>${item.nombre}</strong> - Precio: $${item.precio} - Stock: ${item.stock}</span>
+      <div>
+        <button onclick="cambiarStock(${index}, 1)">+1</button>
+        <button onclick="cambiarStock(${index}, -1)">-1</button>
+        <button onclick="eliminarProducto(${index})">Eliminar</button>
+      </div>
+    `;
+    listaHTML.appendChild(li);
+    });
+}
+// Mostrar todo apenas abra la página
 mostrarProductos(productos);
 // 4. AQUÍ VA EL FILTER: cuando hacen clic en "Ver poco stock"
 
@@ -34,3 +42,35 @@ btnPocoStock.addEventListener("click" , () =>{
 btnTodos.addEventListener("click" , () =>{
     mostrarProductos(productos);
 });
+
+//6. CREATE: Agregar un producto nuevo desde el formulario (SE AGREGA DEBAJO)
+const formProducto = document.querySelector("#form-producto");
+
+formProducto.addEventListener("submit", (evento) => {
+ evento.preventDefault();
+
+const nombre = document.querySelector("#input-nombre").value;
+const precio = Number(document.querySelector("#input-precio").value);
+const stock = Number(document.querySelector("#input-stock").value);
+
+const nuevoProducto = {nombre, precio, stock};
+productos.push(nuevoProducto);
+
+mostrarProductos(productos);
+formProducto.reset();
+
+});
+
+// 7. UPDATE: Sumar o restar stock de un producto específico
+ function cambiarStock(indice, cambio) {
+    if (productos[indice].stock + cambio >= 0){
+        productos[indice].stock += cambio;
+        mostrarProductos(productos);
+    }
+ }
+
+ // 8. DELETE: Eliminar un producto del arreglo usando su posición
+ function eliminarProducto(indice){
+    productos.splice(indice, 1);
+    mostrarProductos(productos);
+ }
